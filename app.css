@@ -1,0 +1,159 @@
+/*reglas generales*/
+html {
+    font-size: 62.5%; /* 1rem = 10px */
+    box-sizing: border-box;
+}
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+body {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.6rem;
+    line-height: 2;
+}
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+h1 { font-size: 5rem; }
+h2 { font-size: 4rem; }
+h3 { font-size: 4rem; }
+
+/* Título "Tienda Muebles" */
+.titulo-muebles {
+    color: #037BC0;
+}
+
+/* Navegación: Flexbox para distribuir las opciones a lo ancho */
+.menu {
+    display: flex;
+    justify-content: space-around;
+}
+.navbar-dark .menu .nav-link {
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 1.8rem;
+    transition: color .3s ease;
+}
+.navbar-dark .menu .nav-link:hover {
+    color: #8cbc00;
+}
+
+/* Hero */
+.hero {
+    background-image: url(img/principal.jpeg);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    height: 25rem;
+}
+
+/* Footer */
+.footer {
+    background-color: #F5F5F5;
+    text-align: center;
+}
+.footer h3 {
+    font-size: 2.6rem;
+}
+.footer-menu {
+    display: flex;
+    flex-direction: column; /* orientación vertical */
+    align-items: center;
+}
+.footer-menu a {
+    color: #000000;
+    text-decoration: none;
+}
+.footer-menu a:hover {
+    color: #037BC0;
+}
+
+/* Categorías: transición al pasar el mouse (crece 1.2, overflow controlado con .overflow-hidden de Bootstrap) */
+.categoria img {
+    transition: transform .4s ease-in-out;
+}
+.categoria:hover img {
+    transform: scale(1.2);
+}
+.categoria h3 {
+    color: #037BC0;
+    font-size: 3rem;
+}
+
+/*Media Query*/
+/* Tableta (768px o menos): hero de 55rem */
+@media (max-width: 768px) {
+    .hero {
+        height: 55rem;
+    }
+    .menu {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+/* Celular */
+@media (max-width: 480px) {
+    h1 { font-size: 3.6rem; }
+    h2 { font-size: 3rem; }
+    h3 { font-size: 2.8rem; }
+    .hero {
+        height: 30rem;
+    }
+}
+
+/** Reescribir colores */
+:root {
+    --bs-blue: #037BC0;
+    --bs-green: #8cbc00;
+    --bs-primary: #037BC0;
+    --bs-success: #8cbc00;
+    --bs-primary-rgb: 3, 123, 192;
+    --bs-success-rgb: 140, 188, 0;
+}
+.bg-primary {
+    background-color: var(--bs-blue) !important;
+}
+.btn-success {
+    --bs-btn-bg: var(--bs-green);
+    --bs-btn-border-color: var(--bs-green);
+    --bs-btn-hover-bg: #79a300;
+    --bs-btn-hover-border-color: #79a300;
+    --bs-btn-active-bg: #6b9100;
+    background-color: var(--bs-green);
+    border-color: var(--bs-green);
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+.btn-success:hover {
+    background-color: #79a300;
+    border-color: #79a300;
+}
+
+/** Productos */
+.producto {
+    display: flex;
+    flex-direction: column;
+}
+.producto .producto-info {
+    flex-grow: 1;
+}
+.producto-img {
+    object-fit: cover;
+}
+.producto-info h3 {
+    font-size: 3rem;
+}
+.producto-info .precio {
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+/* Centrado de textos (según la maqueta) */
+.producto-info,
+.producto-info h3,
+.producto-info p {
+    text-align: center;
+}
+.copyright {
+    font-size: 1.4rem;
+}
